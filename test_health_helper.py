@@ -19,5 +19,6 @@ def test_format_status_whitespace_only():
         format_status("   ", False)
 
 def test_format_status_non_string():
-    with pytest.raises(ValueError):
-        format_status(None, True) # type: ignore
+    for invalid in [None, 123, 45.67, ["service"], {"name": "service"}, True]:
+        with pytest.raises(ValueError):
+            format_status(invalid, True) # type: ignore
